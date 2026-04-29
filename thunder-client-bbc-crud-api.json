@@ -1,0 +1,238 @@
+{
+  "client": "Thunder Client",
+  "collectionName": "BBC CRUD API - Auth and Notes",
+  "dateExported": "2026-04-29T00:00:00.000Z",
+  "version": "1.2",
+  "folders": [
+    {
+      "_id": "auth-folder",
+      "name": "Auth",
+      "containerId": "",
+      "created": "2026-04-29T00:00:00.000Z",
+      "sortNum": 10000
+    },
+    {
+      "_id": "notes-folder",
+      "name": "Notes CRUD",
+      "containerId": "",
+      "created": "2026-04-29T00:00:00.000Z",
+      "sortNum": 20000
+    }
+  ],
+  "requests": [
+    {
+      "_id": "health-request",
+      "colId": "bbc-crud-api",
+      "containerId": "",
+      "name": "Health Check",
+      "url": "{{baseUrl}}/",
+      "method": "GET",
+      "sortNum": 10000,
+      "created": "2026-04-29T00:00:00.000Z",
+      "modified": "2026-04-29T00:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "signup-request",
+      "colId": "bbc-crud-api",
+      "containerId": "auth-folder",
+      "name": "Signup",
+      "url": "{{baseUrl}}/api/auth/v1/signup",
+      "method": "POST",
+      "sortNum": 11000,
+      "created": "2026-04-29T00:00:00.000Z",
+      "modified": "2026-04-29T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"test@example.com\",\n  \"password\": \"Password123\"\n}"
+      },
+      "tests": []
+    },
+    {
+      "_id": "verify-email-request",
+      "colId": "bbc-crud-api",
+      "containerId": "auth-folder",
+      "name": "Verify Email",
+      "url": "{{baseUrl}}/api/auth/v1/verify-email?token={{verificationToken}}",
+      "method": "GET",
+      "sortNum": 12000,
+      "created": "2026-04-29T00:00:00.000Z",
+      "modified": "2026-04-29T00:00:00.000Z",
+      "headers": [],
+      "params": [
+        {
+          "name": "token",
+          "value": "{{verificationToken}}",
+          "isPath": false
+        }
+      ],
+      "tests": []
+    },
+    {
+      "_id": "login-request",
+      "colId": "bbc-crud-api",
+      "containerId": "auth-folder",
+      "name": "Login",
+      "url": "{{baseUrl}}/api/auth/v1/login",
+      "method": "POST",
+      "sortNum": 13000,
+      "created": "2026-04-29T00:00:00.000Z",
+      "modified": "2026-04-29T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"test@example.com\",\n  \"password\": \"Password123\"\n}"
+      },
+      "tests": []
+    },
+    {
+      "_id": "refresh-token-request",
+      "colId": "bbc-crud-api",
+      "containerId": "auth-folder",
+      "name": "Refresh Token",
+      "url": "{{baseUrl}}/api/auth/v1/refresh-token",
+      "method": "POST",
+      "sortNum": 14000,
+      "created": "2026-04-29T00:00:00.000Z",
+      "modified": "2026-04-29T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}"
+      },
+      "tests": []
+    },
+    {
+      "_id": "create-note-request",
+      "colId": "bbc-crud-api",
+      "containerId": "notes-folder",
+      "name": "Create Note",
+      "url": "{{baseUrl}}/api/notes/v1",
+      "method": "POST",
+      "sortNum": 21000,
+      "created": "2026-04-29T00:00:00.000Z",
+      "modified": "2026-04-29T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"title\": \"My first note\",\n  \"content\": \"This note belongs to the logged in user.\"\n}"
+      },
+      "tests": []
+    },
+    {
+      "_id": "get-all-notes-request",
+      "colId": "bbc-crud-api",
+      "containerId": "notes-folder",
+      "name": "Get All Notes",
+      "url": "{{baseUrl}}/api/notes/v1",
+      "method": "GET",
+      "sortNum": 22000,
+      "created": "2026-04-29T00:00:00.000Z",
+      "modified": "2026-04-29T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "get-note-request",
+      "colId": "bbc-crud-api",
+      "containerId": "notes-folder",
+      "name": "Get One Note",
+      "url": "{{baseUrl}}/api/notes/v1/{{noteId}}",
+      "method": "GET",
+      "sortNum": 23000,
+      "created": "2026-04-29T00:00:00.000Z",
+      "modified": "2026-04-29T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "update-note-request",
+      "colId": "bbc-crud-api",
+      "containerId": "notes-folder",
+      "name": "Update Note",
+      "url": "{{baseUrl}}/api/notes/v1/{{noteId}}",
+      "method": "PATCH",
+      "sortNum": 24000,
+      "created": "2026-04-29T00:00:00.000Z",
+      "modified": "2026-04-29T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"title\": \"Updated note\",\n  \"content\": \"Updated content\"\n}"
+      },
+      "tests": []
+    },
+    {
+      "_id": "delete-note-request",
+      "colId": "bbc-crud-api",
+      "containerId": "notes-folder",
+      "name": "Delete Note",
+      "url": "{{baseUrl}}/api/notes/v1/{{noteId}}",
+      "method": "DELETE",
+      "sortNum": 25000,
+      "created": "2026-04-29T00:00:00.000Z",
+      "modified": "2026-04-29T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": []
+    }
+  ]
+}

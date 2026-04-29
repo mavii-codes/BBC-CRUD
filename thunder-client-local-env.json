@@ -1,0 +1,28 @@
+{
+  "client": "Thunder Client",
+  "environmentName": "BBC CRUD API Local",
+  "dateExported": "2026-04-29T00:00:00.000Z",
+  "version": "1.0",
+  "variables": [
+    {
+      "name": "baseUrl",
+      "value": "http://localhost:8000"
+    },
+    {
+      "name": "verificationToken",
+      "value": "paste_email_verification_token_here"
+    },
+    {
+      "name": "accessToken",
+      "value": "paste_login_access_token_here"
+    },
+    {
+      "name": "refreshToken",
+      "value": "paste_login_refresh_token_here"
+    },
+    {
+      "name": "noteId",
+      "value": "paste_created_note_id_here"
+    }
+  ]
+}
